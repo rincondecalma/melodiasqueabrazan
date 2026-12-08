@@ -13,39 +13,61 @@
     --lila:#b79af0; --amarillo:#f6e27a; --naranja:#f5a53b; --verde:#1db954;
   }
   * { box-sizing:border-box; }
-  html { color-scheme: light; }
-  body { margin:0; min-height:100vh; background:var(--papel); color:var(--tinta);
-         font-family:'Open Sans', Arial, sans-serif; text-align:center;
-         padding:20px 18px 36px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  body {
+    margin:0; min-height:100vh; background:var(--papel); color:var(--tinta);
+    font-family:'Open Sans', Arial, sans-serif; text-align:center;
+    padding:20px 18px 36px; display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
   .sello { width:84px; height:auto; }
-  .kicker { font-family:'Anton', Impact, 'Arial Narrow', sans-serif; font-size:1.5rem;
-            letter-spacing:.03em; line-height:1; margin:0; text-transform:uppercase; }
-  h1 { font-family:'Anton', Impact, 'Arial Narrow', sans-serif; font-weight:400;
-       font-size:clamp(2.6rem, 14vw, 4.2rem); line-height:.95; margin:0; text-transform:uppercase; }
-  .sub { font-size:.9rem; max-width:34ch; margin:0; line-height:1.35; }
-  .cartel { font-family:'Lilita One', 'Arial Black', sans-serif; font-size:1.7rem; color:#fff;
-            -webkit-text-stroke:2px #000; paint-order:stroke fill; margin:6px 0 0; }
+  .kicker {
+    font-family:'Anton', Impact, sans-serif; font-size:1.5rem;
+    letter-spacing:.03em; line-height:1; margin:0; text-transform:uppercase;
+  }
+  h1 {
+    font-family:'Anton', Impact, sans-serif; font-weight:400;
+    font-size:clamp(2.6rem, 14vw, 4.2rem); line-height:.95; margin:0; text-transform:uppercase;
+  }
+  .cartel {
+    font-family:'Lilita One', sans-serif; font-size:1.7rem; color:#fff;
+    -webkit-text-stroke:2px #000; paint-order:stroke fill; margin:6px 0 0;
+  }
   .franja { display:flex; width:100%; max-width:420px; height:8px; border-radius:99px; overflow:hidden; }
   .franja span { flex:1; }
   .bienvenida { max-width:32ch; margin:0; font-size:1.05rem; line-height:1.5; }
   .bienvenida em { color:var(--rosa); font-style:normal; font-weight:600; }
-  .zona { width:100%; max-width:420px; background:#fff; border:3px solid var(--tinta);
-          border-radius:22px; padding:18px 14px 16px; box-shadow:6px 6px 0 var(--lila);
-          display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .zona {
+    width:100%; max-width:420px; background:#fff; border:3px solid var(--tinta);
+    border-radius:22px; padding:18px 14px 16px; box-shadow:6px 6px 0 var(--lila);
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+  }
   .zona h2 { margin:0; font-size:1.05rem; font-weight:600; }
-  #play { width:116px; height:116px; border:none; border-radius:50%; cursor:pointer;
-          background:var(--celeste); display:grid; place-items:center;
-          box-shadow:0 5px 0 #1f7ea3; transition:transform .1s; }
+  #play {
+    width:116px; height:116px; border:none; border-radius:50%; cursor:pointer;
+    background:var(--celeste); display:grid; place-items:center;
+    box-shadow:0 5px 0 #1f7ea3; transition:transform .1s;
+  }
   #play:active { transform:translateY(4px); box-shadow:0 1px 0 #1f7ea3; }
   #play svg { width:60px; height:60px; fill:#fff; }
   #estado { font-family:'Lilita One', sans-serif; font-size:1.2rem; margin:0; }
-  #frase { font-size:.9rem; margin:0; min-height:1.2em; }
-  #embed { width:100%; }
-  a.app { display:inline-block; background:var(--verde); color:#fff; text-decoration:none;
-          font-weight:600; font-size:.95rem; padding:10px 20px; border-radius:99px; }
-  .sello-vib { margin:6px 0 0; display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .gatito { width:170px; max-width:60vw; height:auto; mix-blend-mode:multiply; }
-  .sello-vib figcaption { font-family:'Lilita One', sans-serif; font-size:.95rem; color:var(--celeste); }
+  #frase { font-size:.95rem; margin:0; min-height:2.4em; color:#444; font-style:italic; }
+  #selector {
+    width:100%; max-width:320px; padding:10px 14px; border:2px solid var(--tinta);
+    border-radius:12px; font-size:.95rem; background:#fff; cursor:pointer;
+  }
+  #embed { width:100%; min-height:152px; }
+  a.app {
+    display:inline-block; background:var(--verde); color:#fff; text-decoration:none;
+    font-weight:600; font-size:.95rem; padding:10px 20px; border-radius:99px;
+  }
+  .sello-vib { margin:6px 0 0; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .gatito {
+    width:180px; max-width:65vw; height:auto;
+    border-radius:18px; border:3px solid var(--tinta);
+    box-shadow:4px 4px 0 var(--lila);
+  }
+  .sello-vib figcaption {
+    font-family:'Lilita One', sans-serif; font-size:1rem; color:var(--celeste);
+  }
   .pie { font-size:.8rem; max-width:34ch; margin:0; opacity:.8; }
   @media (prefers-reduced-motion: no-preference) {
     .latiendo #play { animation: latido 1.6s ease-in-out infinite; }
@@ -55,18 +77,20 @@
 </head>
 <body>
 
-  <!-- Sello: corazón con forma de ubicación -->
+  <!-- Sello -->
   <svg class="sello" viewBox="0 0 100 120" aria-hidden="true">
     <path d="M50 114C50 114 8 70 8 42a42 42 0 0 1 84 0c0 28-42 72-42 72z" fill="#b79af0" stroke="#1b1b1b" stroke-width="4"/>
     <path d="M50 78C34 66 26 56 26 46c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 10-8 20-24 32z" fill="#2fa8d8" stroke="#1b1b1b" stroke-width="3"/>
   </svg>
 
-  <p class="kicker">Periódico barrial figital</p>
+  <p class="kicker">Periódico barrial digital</p>
   <h1>Corazón de<br>la ciudad</h1>
   <p class="cartel">Noticias iluminadas</p>
   <div class="franja" aria-hidden="true">
-    <span style="background:var(--amarillo)"></span><span style="background:var(--lila)"></span>
-    <span style="background:var(--naranja)"></span><span style="background:var(--rosa)"></span>
+    <span style="background:var(--amarillo)"></span>
+    <span style="background:var(--lila)"></span>
+    <span style="background:var(--naranja)"></span>
+    <span style="background:var(--rosa)"></span>
   </div>
 
   <p class="bienvenida">
@@ -76,38 +100,140 @@
 
   <section class="zona" id="zona">
     <h2>🎧 Música que acompaña tu lectura</h2>
-    <button id="play" aria-label="Poner música">
+
+    <!-- Selector de canción -->
+    <select id="selector" aria-label="Elegí una canción">
+      <option value="4cOdK2wGLETKBW3PvgPWqT">The Scientist – Coldplay</option>
+      <option value="0VjIjW4GlUZAMYd2vXMi3b">Blinding Lights – The Weeknd</option>
+      <option value="7qiZfU4dY1lWllzX7mPBI3">Shape of You – Ed Sheeran</option>
+      <option value="1dGrXhjIbTwl2QO8v1r1S0">Ideal – Duki</option>
+      <option value="0u2P5u6lvoDfwTYjAADpn4">Someone You Loved – Lewis Capaldi</option>
+    </select>
+
+    <button id="play" aria-label="Poner o pausar música">
       <svg viewBox="0 0 24 24" id="icono"><path d="M8 5v14l11-7z"/></svg>
     </button>
+
     <p id="estado">Tocá el corazón</p>
     <p id="frase"></p>
     <div id="embed"></div>
-    <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en la app de Spotify</a>
+    <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en Spotify</a>
   </section>
 
-  <figure class="sello-vib"><img class="gatito" alt="Gatita dormida en una nubecita con flores y un pajarito" src="data:image/png; ="><figcaption>Homenaje a Pietra</figcaption></figure>
+  <!-- Caja de frases aleatorias -->
+  <section class="zona" style="margin-top:8px;">
+    <h2>✨ Frase del momento</h2>
+    <p id="frase-random" style="font-size:1.05rem; line-height:1.45; margin:0; min-height:3em;"></p>
+    <button onclick="mostrarFrase()" style="
+      margin-top:6px; background:var(--rosa); color:white; border:none;
+      padding:8px 18px; border-radius:99px; font-weight:600; cursor:pointer;
+      box-shadow:0 3px 0 #c44d6a;">
+      Otra frase
+    </button>
+  </section>
 
-  <p class="pie">Requiere dispositivo con conexión online. Espacio de calma · actividad recreativa. Hecho con consciencia por un país con buena gente. 💙</p>
+  <!-- Homenaje a Pietra -->
+  <figure class="sello-vib">
+    <!-- SVG ligero de gatita (no pesa nada) -->
+    <svg class="gatito" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+      <!-- Nube -->
+      <ellipse cx="100" cy="120" rx="80" ry="25" fill="#e8f4ff"/>
+      <ellipse cx="60" cy="110" rx="30" ry="20" fill="#e8f4ff"/>
+      <ellipse cx="140" cy="110" rx="35" ry="22" fill="#e8f4ff"/>
+      <!-- Gatita -->
+      <ellipse cx="100" cy="95" rx="45" ry="35" fill="#f5cba7"/>
+      <circle cx="80" cy="80" r="18" fill="#f5cba7"/>
+      <circle cx="120" cy="80" r="18" fill="#f5cba7"/>
+      <!-- Orejas -->
+      <polygon points="68,65 75,45 85,70" fill="#f5cba7"/>
+      <polygon points="132,65 125,45 115,70" fill="#f5cba7"/>
+      <!-- Ojos cerrados (durmiendo) -->
+      <path d="M72 82 Q80 78 88 82" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+      <path d="M112 82 Q120 78 128 82" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+      <!-- Nariz y boca -->
+      <ellipse cx="100" cy="95" rx="6" ry="4" fill="#ef6f8f"/>
+      <path d="M100 99 Q95 105 90 102" stroke="#1b1b1b" stroke-width="1.5" fill="none"/>
+      <path d="M100 99 Q105 105 110 102" stroke="#1b1b1b" stroke-width="1.5" fill="none"/>
+      <!-- Bigotes -->
+      <line x1="60" y1="92" x2="85" y2="95" stroke="#1b1b1b" stroke-width="1"/>
+      <line x1="60" y1="98" x2="85" y2="98" stroke="#1b1b1b" stroke-width="1"/>
+      <line x1="140" y1="92" x2="115" y2="95" stroke="#1b1b1b" stroke-width="1"/>
+      <line x1="140" y1="98" x2="115" y2="98" stroke="#1b1b1b" stroke-width="1"/>
+      <!-- Flores -->
+      <circle cx="40" cy="105" r="8" fill="#ef6f8f"/>
+      <circle cx="160" cy="100" r="7" fill="#b79af0"/>
+      <circle cx="50" cy="125" r="6" fill="#f6e27a"/>
+      <!-- Pajarito -->
+      <ellipse cx="155" cy="70" rx="12" ry="8" fill="#2fa8d8"/>
+      <circle cx="162" cy="67" r="5" fill="#2fa8d8"/>
+      <polygon points="167 67 175 65 167 70" fill="#f5a53b"/>
+    </svg>
+    <figcaption>Homenaje a Pietra</figcaption>
+  </figure>
+
+  <p class="pie">
+    Requiere conexión a internet. Espacio de calma · actividad recreativa.<br>
+    Hecho con consciencia por un país con buena gente. 💙
+  </p>
 
 <script>
-  // ✏️ EDITÁ SOLO ESTO. Una canción por fecha (AAAA-MM-DD) y una por defecto.
-  // Código de la canción: en Spotify > Compartir > Copiar enlace; es lo que está entre /track/ y el "?".
-  // "frase" es opcional: un mensajito tuyo para ese día.
+  // ========== EDITÁ ACÁ ==========
+  // Lista de canciones (código de Spotify = la parte después de /track/)
   const CANCIONES = {
-    "2026-12-08": { uri: "spotify:track:CODIGO_DE_LA_CANCION", frase: "La canción de hoy, para abrazar el día." },
+    "4cOdK2wGLETKBW3PvgPWqT": "The Scientist – Coldplay",
+    "0VjIjW4GlUZAMYd2vXMi3b": "Blinding Lights – The Weeknd",
+    "7qiZfU4dY1lWllzX7mPBI3": "Shape of You – Ed Sheeran",
+    "1dGrXhjIbTwl2QO8v1r1S0": "Ideal – Duki",
+    "0u2P5u6lvoDfwTYjAADpn4": "Someone You Loved – Lewis Capaldi"
   };
-  const POR_DEFECTO = { uri: "spotify:track:CODIGO_DE_LA_CANCION", frase: "" };
 
-  const hoy = new Date().toLocaleDateString("sv-SE");
-  const cancion = CANCIONES[hoy] || POR_DEFECTO;
-  const id = cancion.uri.split(":").pop();
-  document.getElementById("abrir").href = "https://open.spotify.com/track/" + id;
-  document.getElementById("frase").textContent = cancion.frase || "";
+  // Frases aleatorias
+  const FRASES = [
+    "Hoy también merecés un poco de paz.",
+    "Las noticias pueden esperar un segundo. Respirá.",
+    "Hay luz incluso en los días grises.",
+    "Tu barrio también tiene magia.",
+    "Leer con calma es un acto de resistencia.",
+    "Que la música te abrace mientras leés.",
+    "No todo tiene que ser urgente.",
+    "Acá se respira diferente.",
+    "Cada nota es una pequeña luz.",
+    "Gracias por estar del lado de la buena gente."
+  ];
 
-  const PLAY = "M8 5v14l11-7z", PAUSA = "M6 5h4v14H6zM14 5h4v14h-4z";
-  const zona = document.getElementById("zona"), estado = document.getElementById("estado");
+  // ========== FIN DE LA ZONA EDITABLE ==========
+
+  const selector = document.getElementById("selector");
+  const abrir = document.getElementById("abrir");
+  const estado = document.getElementById("estado");
+  const fraseEl = document.getElementById("frase");
   const icono = document.getElementById("icono").firstElementChild;
-  let ctrl = null, listo = false, pendiente = false;
+  const PLAY = "M8 5v14l11-7z";
+  const PAUSA = "M6 5h4v14H6zM14 5h4v14h-4z";
+
+  let ctrl = null;
+  let listo = false;
+  let pendiente = false;
+  let uriActual = "spotify:track:" + selector.value;
+
+  // Actualizar link de Spotify
+  function actualizarLink() {
+    const id = selector.value;
+    uriActual = "spotify:track:" + id;
+    abrir.href = "https://open.spotify.com/track/" + id;
+  }
+  actualizarLink();
+
+  // Cuando cambia la canción
+  selector.addEventListener("change", () => {
+    actualizarLink();
+    if (ctrl) {
+      ctrl.loadUri(uriActual);
+      estado.textContent = "Canción cambiada · Tocá el corazón";
+      icono.setAttribute("d", PLAY);
+      document.body.classList.remove("latiendo");
+    }
+  });
 
   function mostrar(sonando) {
     icono.setAttribute("d", sonando ? PAUSA : PLAY);
@@ -116,22 +242,34 @@
   }
 
   window.onSpotifyIframeApiReady = (api) => {
-    api.createController(document.getElementById("embed"),
-      { uri: cancion.uri, width: "100%", height: 152 },
-      (c) => {
-        ctrl = c; listo = true;
-        c.addListener("playback_update", (e) => mostrar(!e.data.isPaused));
-        if (pendiente) c.play();
-      });
+    api.createController(document.getElementById("embed"), {
+      uri: uriActual,
+      width: "100%",
+      height: 152
+    }, (c) => {
+      ctrl = c;
+      listo = true;
+      c.addListener("playback_update", (e) => mostrar(!e.data.isPaused));
+      if (pendiente) c.play();
+    });
   };
 
-  // El navegador solo permite sonido tras un toque de la persona: por eso el botón.
   document.getElementById("play").addEventListener("click", () => {
-    if (listo) ctrl.togglePlay(); else { pendiente = true; estado.textContent = "Preparando la música…"; }
+    if (listo) {
+      ctrl.togglePlay();
+    } else {
+      pendiente = true;
+      estado.textContent = "Preparando la música…";
+    }
   });
+
+  // Frases aleatorias
+  function mostrarFrase() {
+    const random = FRASES[Math.floor(Math.random() * FRASES.length)];
+    document.getElementById("frase-random").textContent = random;
+  }
+  mostrarFrase(); // muestra una al cargar
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
-
-
