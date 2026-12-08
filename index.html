@@ -16,7 +16,7 @@
   body {
     margin:0; min-height:100vh; background:var(--papel); color:var(--tinta);
     font-family:'Open Sans', Arial, sans-serif; text-align:center;
-    padding:20px 18px 36px; display:flex; flex-direction:column; align-items:center; gap:14px;
+    padding:20px 18px 40px; display:flex; flex-direction:column; align-items:center; gap:14px;
   }
   .sello { width:84px; height:auto; }
   .kicker {
@@ -35,31 +35,48 @@
   .franja span { flex:1; }
   .bienvenida { max-width:32ch; margin:0; font-size:1.05rem; line-height:1.5; }
   .bienvenida em { color:var(--rosa); font-style:normal; font-weight:600; }
+
   .zona {
     width:100%; max-width:420px; background:#fff; border:3px solid var(--tinta);
     border-radius:22px; padding:18px 14px 16px; box-shadow:6px 6px 0 var(--lila);
     display:flex; flex-direction:column; align-items:center; gap:12px;
   }
   .zona h2 { margin:0; font-size:1.05rem; font-weight:600; }
-  #play {
-    width:116px; height:116px; border:none; border-radius:50%; cursor:pointer;
-    background:var(--celeste); display:grid; place-items:center;
-    box-shadow:0 5px 0 #1f7ea3; transition:transform .1s;
-  }
-  #play:active { transform:translateY(4px); box-shadow:0 1px 0 #1f7ea3; }
-  #play svg { width:60px; height:60px; fill:#fff; }
-  #estado { font-family:'Lilita One', sans-serif; font-size:1.2rem; margin:0; }
-  #frase { font-size:.95rem; margin:0; min-height:2.4em; color:#444; font-style:italic; }
-  #selector {
-    width:100%; max-width:320px; padding:10px 14px; border:2px solid var(--tinta);
+
+  select, .btn {
+    width:100%; max-width:320px; padding:11px 14px; border:2px solid var(--tinta);
     border-radius:12px; font-size:.95rem; background:#fff; cursor:pointer;
+    font-family:inherit;
   }
-  #embed { width:100%; min-height:152px; }
+  .btn {
+    background:var(--celeste); color:white; font-weight:600; border:none;
+    box-shadow:0 4px 0 #1f7ea3;
+  }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #1f7ea3; }
+
+  #player-container {
+    width:100%; min-height:160px; border-radius:12px; overflow:hidden;
+    background:#f5f5f5; display:flex; align-items:center; justify-content:center;
+  }
+  #player-container iframe { width:100%; border:none; }
+
+  .plataformas {
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  .plataformas button {
+    padding:8px 14px; border-radius:99px; border:2px solid var(--tinta);
+    background:#fff; font-size:.85rem; cursor:pointer; font-weight:600;
+  }
+  .plataformas button.activa {
+    background:var(--celeste); color:white; border-color:var(--celeste);
+  }
+
   a.app {
     display:inline-block; background:var(--verde); color:#fff; text-decoration:none;
     font-weight:600; font-size:.95rem; padding:10px 20px; border-radius:99px;
   }
-  .sello-vib { margin:6px 0 0; display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+  .sello-vib { margin:8px 0 0; display:flex; flex-direction:column; align-items:center; gap:4px; }
   .gatito {
     width:180px; max-width:65vw; height:auto;
     border-radius:18px; border:3px solid var(--tinta);
@@ -69,9 +86,9 @@
     font-family:'Lilita One', sans-serif; font-size:1rem; color:var(--celeste);
   }
   .pie { font-size:.8rem; max-width:34ch; margin:0; opacity:.8; }
-  @media (prefers-reduced-motion: no-preference) {
-    .latiendo #play { animation: latido 1.6s ease-in-out infinite; }
-    @keyframes latido { 50% { transform:scale(1.06); } }
+
+  #frase-random {
+    font-size:1.05rem; line-height:1.45; margin:0; min-height:3em; font-style:italic; color:#444;
   }
 </style>
 </head>
@@ -94,76 +111,66 @@
   </div>
 
   <p class="bienvenida">
-    Antes de leer, un respiro. Poné la música, soltá los hombros y dejá que cada nota
-    sea una <em>luz prendida</em> en el camino. Acá las noticias llegan sin ruido y con buena gente.
+    Antes de leer, un respiro. Elegí la música que más te guste,
+    soltá los hombros y dejá que cada nota sea una <em>luz prendida</em> en el camino.
   </p>
 
-  <section class="zona" id="zona">
+  <!-- ZONA DE MÚSICA -->
+  <section class="zona">
     <h2>🎧 Música que acompaña tu lectura</h2>
 
+    <!-- Selector de plataforma -->
+    <div class="plataformas">
+      <button type="button" class="activa" data-plataforma="spotify">Spotify</button>
+      <button type="button" data-plataforma="youtube">YouTube</button>
+      <button type="button" data-plataforma="soundcloud">SoundCloud</button>
+    </div>
+
     <!-- Selector de canción -->
-    <select id="selector" aria-label="Elegí una canción">
-      <option value="4cOdK2wGLETKBW3PvgPWqT">The Scientist – Coldplay</option>
-      <option value="0VjIjW4GlUZAMYd2vXMi3b">Blinding Lights – The Weeknd</option>
-      <option value="7qiZfU4dY1lWllzX7mPBI3">Shape of You – Ed Sheeran</option>
-      <option value="1dGrXhjIbTwl2QO8v1r1S0">Ideal – Duki</option>
-      <option value="0u2P5u6lvoDfwTYjAADpn4">Someone You Loved – Lewis Capaldi</option>
+    <select id="cancion">
+      <!-- Se llena con JavaScript -->
     </select>
 
-    <button id="play" aria-label="Poner o pausar música">
-      <svg viewBox="0 0 24 24" id="icono"><path d="M8 5v14l11-7z"/></svg>
-    </button>
+    <!-- Reproductor -->
+    <div id="player-container">
+      <p style="color:#888; font-size:.9rem;">Elegí una canción</p>
+    </div>
 
-    <p id="estado">Tocá el corazón</p>
-    <p id="frase"></p>
-    <div id="embed"></div>
-    <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en Spotify</a>
+    <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en la app</a>
   </section>
 
-  <!-- Caja de frases aleatorias -->
-  <section class="zona" style="margin-top:8px;">
+  <!-- FRASES ALEATORIAS -->
+  <section class="zona">
     <h2>✨ Frase del momento</h2>
-    <p id="frase-random" style="font-size:1.05rem; line-height:1.45; margin:0; min-height:3em;"></p>
-    <button onclick="mostrarFrase()" style="
-      margin-top:6px; background:var(--rosa); color:white; border:none;
-      padding:8px 18px; border-radius:99px; font-weight:600; cursor:pointer;
-      box-shadow:0 3px 0 #c44d6a;">
+    <p id="frase-random"></p>
+    <button class="btn" onclick="mostrarFrase()" style="max-width:200px; background:var(--rosa); box-shadow:0 4px 0 #c44d6a;">
       Otra frase
     </button>
   </section>
 
   <!-- Homenaje a Pietra -->
   <figure class="sello-vib">
-    <!-- SVG ligero de gatita (no pesa nada) -->
     <svg class="gatito" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-      <!-- Nube -->
       <ellipse cx="100" cy="120" rx="80" ry="25" fill="#e8f4ff"/>
       <ellipse cx="60" cy="110" rx="30" ry="20" fill="#e8f4ff"/>
       <ellipse cx="140" cy="110" rx="35" ry="22" fill="#e8f4ff"/>
-      <!-- Gatita -->
       <ellipse cx="100" cy="95" rx="45" ry="35" fill="#f5cba7"/>
       <circle cx="80" cy="80" r="18" fill="#f5cba7"/>
       <circle cx="120" cy="80" r="18" fill="#f5cba7"/>
-      <!-- Orejas -->
       <polygon points="68,65 75,45 85,70" fill="#f5cba7"/>
       <polygon points="132,65 125,45 115,70" fill="#f5cba7"/>
-      <!-- Ojos cerrados (durmiendo) -->
       <path d="M72 82 Q80 78 88 82" stroke="#1b1b1b" stroke-width="2" fill="none"/>
       <path d="M112 82 Q120 78 128 82" stroke="#1b1b1b" stroke-width="2" fill="none"/>
-      <!-- Nariz y boca -->
       <ellipse cx="100" cy="95" rx="6" ry="4" fill="#ef6f8f"/>
       <path d="M100 99 Q95 105 90 102" stroke="#1b1b1b" stroke-width="1.5" fill="none"/>
       <path d="M100 99 Q105 105 110 102" stroke="#1b1b1b" stroke-width="1.5" fill="none"/>
-      <!-- Bigotes -->
       <line x1="60" y1="92" x2="85" y2="95" stroke="#1b1b1b" stroke-width="1"/>
       <line x1="60" y1="98" x2="85" y2="98" stroke="#1b1b1b" stroke-width="1"/>
       <line x1="140" y1="92" x2="115" y2="95" stroke="#1b1b1b" stroke-width="1"/>
       <line x1="140" y1="98" x2="115" y2="98" stroke="#1b1b1b" stroke-width="1"/>
-      <!-- Flores -->
       <circle cx="40" cy="105" r="8" fill="#ef6f8f"/>
       <circle cx="160" cy="100" r="7" fill="#b79af0"/>
       <circle cx="50" cy="125" r="6" fill="#f6e27a"/>
-      <!-- Pajarito -->
       <ellipse cx="155" cy="70" rx="12" ry="8" fill="#2fa8d8"/>
       <circle cx="162" cy="67" r="5" fill="#2fa8d8"/>
       <polygon points="167 67 175 65 167 70" fill="#f5a53b"/>
@@ -177,17 +184,25 @@
   </p>
 
 <script>
-  // ========== EDITÁ ACÁ ==========
-  // Lista de canciones (código de Spotify = la parte después de /track/)
+  // ===================== EDITÁ ACÁ =====================
   const CANCIONES = {
-    "4cOdK2wGLETKBW3PvgPWqT": "The Scientist – Coldplay",
-    "0VjIjW4GlUZAMYd2vXMi3b": "Blinding Lights – The Weeknd",
-    "7qiZfU4dY1lWllzX7mPBI3": "Shape of You – Ed Sheeran",
-    "1dGrXhjIbTwl2QO8v1r1S0": "Ideal – Duki",
-    "0u2P5u6lvoDfwTYjAADpn4": "Someone You Loved – Lewis Capaldi"
+    spotify: [
+      { nombre: "The Scientist – Coldplay", id: "4cOdK2wGLETKBW3PvgPWqT" },
+      { nombre: "Blinding Lights – The Weeknd", id: "0VjIjW4GlUZAMYd2vXMi3b" },
+      { nombre: "Someone You Loved – Lewis Capaldi", id: "0u2P5u6lvoDfwTYjAADpn4" },
+      { nombre: "Ideal – Duki", id: "1dGrXhjIbTwl2QO8v1r1S0" }
+    ],
+    youtube: [
+      { nombre: "Coldplay – The Scientist", id: "RB-RcX5DS5A" },
+      { nombre: "The Weeknd – Blinding Lights", id: "4NRXx6U8ABQ" },
+      { nombre: "Lewis Capaldi – Someone You Loved", id: "zABLecsR5UE" }
+    ],
+    soundcloud: [
+      { nombre: "Ejemplo SoundCloud 1", id: "https://soundcloud.com/forss/flickermood" },
+      { nombre: "Ejemplo SoundCloud 2", id: "https://soundcloud.com/octobersveryown/drake-hotline-bling" }
+    ]
   };
 
-  // Frases aleatorias
   const FRASES = [
     "Hoy también merecés un poco de paz.",
     "Las noticias pueden esperar un segundo. Respirá.",
@@ -200,76 +215,75 @@
     "Cada nota es una pequeña luz.",
     "Gracias por estar del lado de la buena gente."
   ];
+  // ===================== FIN ZONA EDITABLE =====================
 
-  // ========== FIN DE LA ZONA EDITABLE ==========
+  let plataformaActual = "spotify";
 
-  const selector = document.getElementById("selector");
-  const abrir = document.getElementById("abrir");
-  const estado = document.getElementById("estado");
-  const fraseEl = document.getElementById("frase");
-  const icono = document.getElementById("icono").firstElementChild;
-  const PLAY = "M8 5v14l11-7z";
-  const PAUSA = "M6 5h4v14H6zM14 5h4v14h-4z";
+  const selectCancion = document.getElementById("cancion");
+  const playerContainer = document.getElementById("player-container");
+  const btnAbrir = document.getElementById("abrir");
+  const botonesPlataforma = document.querySelectorAll(".plataformas button");
 
-  let ctrl = null;
-  let listo = false;
-  let pendiente = false;
-  let uriActual = "spotify:track:" + selector.value;
-
-  // Actualizar link de Spotify
-  function actualizarLink() {
-    const id = selector.value;
-    uriActual = "spotify:track:" + id;
-    abrir.href = "https://open.spotify.com/track/" + id;
-  }
-  actualizarLink();
-
-  // Cuando cambia la canción
-  selector.addEventListener("change", () => {
-    actualizarLink();
-    if (ctrl) {
-      ctrl.loadUri(uriActual);
-      estado.textContent = "Canción cambiada · Tocá el corazón";
-      icono.setAttribute("d", PLAY);
-      document.body.classList.remove("latiendo");
-    }
-  });
-
-  function mostrar(sonando) {
-    icono.setAttribute("d", sonando ? PAUSA : PLAY);
-    estado.textContent = sonando ? "Sonando… disfrutá la lectura" : "Tocá el corazón";
-    document.body.classList.toggle("latiendo", sonando);
-  }
-
-  window.onSpotifyIframeApiReady = (api) => {
-    api.createController(document.getElementById("embed"), {
-      uri: uriActual,
-      width: "100%",
-      height: 152
-    }, (c) => {
-      ctrl = c;
-      listo = true;
-      c.addListener("playback_update", (e) => mostrar(!e.data.isPaused));
-      if (pendiente) c.play();
+  // Cargar canciones según plataforma
+  function cargarCanciones() {
+    selectCancion.innerHTML = "";
+    CANCIONES[plataformaActual].forEach((c, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = c.nombre;
+      selectCancion.appendChild(opt);
     });
-  };
+    cargarPlayer();
+  }
 
-  document.getElementById("play").addEventListener("click", () => {
-    if (listo) {
-      ctrl.togglePlay();
-    } else {
-      pendiente = true;
-      estado.textContent = "Preparando la música…";
+  // Cargar el reproductor
+  function cargarPlayer() {
+    const index = selectCancion.value;
+    const cancion = CANCIONES[plataformaActual][index];
+    if (!cancion) return;
+
+    let html = "";
+    let linkAbrir = "#";
+
+    if (plataformaActual === "spotify") {
+      html = `<iframe src="https://open.spotify.com/embed/track/${cancion.id}?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      linkAbrir = `https://open.spotify.com/track/${cancion.id}`;
     }
+    else if (plataformaActual === "youtube") {
+      html = `<iframe width="100%" height="200" src="https://www.youtube.com/embed/${cancion.id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      linkAbrir = `https://www.youtube.com/watch?v=${cancion.id}`;
+    }
+    else if (plataformaActual === "soundcloud") {
+      html = `<iframe width="100%" height="166" scrolling="no" frameborder="no" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(cancion.id)}&color=%23ef6f8f&auto_play=false"></iframe>`;
+      linkAbrir = cancion.id;
+    }
+
+    playerContainer.innerHTML = html;
+    btnAbrir.href = linkAbrir;
+  }
+
+  // Cambiar plataforma
+  botonesPlataforma.forEach(btn => {
+    btn.addEventListener("click", () => {
+      botonesPlataforma.forEach(b => b.classList.remove("activa"));
+      btn.classList.add("activa");
+      plataformaActual = btn.dataset.plataforma;
+      cargarCanciones();
+    });
   });
+
+  // Cambiar canción
+  selectCancion.addEventListener("change", cargarPlayer);
 
   // Frases aleatorias
   function mostrarFrase() {
     const random = FRASES[Math.floor(Math.random() * FRASES.length)];
     document.getElementById("frase-random").textContent = random;
   }
-  mostrarFrase(); // muestra una al cargar
+
+  // Iniciar
+  cargarCanciones();
+  mostrarFrase();
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
-</html>
+  </html>
