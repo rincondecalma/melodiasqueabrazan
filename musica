@@ -1,1 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música que acompaña tu lectura · Corazón de la Ciudad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel:#fffdf8; --tinta:#1b1b1b; --celeste:#2fa8d8; --rosa:#ef6f8f;
+    --lila:#b79af0; --amarillo:#f6e27a; --naranja:#f5a53b; --verde:#1db954;
+  }
+  * { box-sizing:border-box; }
+  html { color-scheme: light; }
+  body { margin:0; min-height:100vh; background:var(--papel); color:var(--tinta);
+         font-family:'Open Sans', Arial, sans-serif; text-align:center;
+         padding:20px 18px 36px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .sello { width:84px; height:auto; }
+  .kicker { font-family:'Anton', Impact, 'Arial Narrow', sans-serif; font-size:1.5rem;
+            letter-spacing:.03em; line-height:1; margin:0; text-transform:uppercase; }
+  h1 { font-family:'Anton', Impact, 'Arial Narrow', sans-serif; font-weight:400;
+       font-size:clamp(2.6rem, 14vw, 4.2rem); line-height:.95; margin:0; text-transform:uppercase; }
+  .sub { font-size:.9rem; max-width:34ch; margin:0; line-height:1.35; }
+  .cartel { font-family:'Lilita One', 'Arial Black', sans-serif; font-size:1.7rem; color:#fff;
+            -webkit-text-stroke:2px #000; paint-order:stroke fill; margin:6px 0 0; }
+  .franja { display:flex; width:100%; max-width:420px; height:8px; border-radius:99px; overflow:hidden; }
+  .franja span { flex:1; }
+  .bienvenida { max-width:32ch; margin:0; font-size:1.05rem; line-height:1.5; }
+  .bienvenida em { color:var(--rosa); font-style:normal; font-weight:600; }
+  .zona { width:100%; max-width:420px; background:#fff; border:3px solid var(--tinta);
+          border-radius:22px; padding:18px 14px 16px; box-shadow:6px 6px 0 var(--lila);
+          display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .zona h2 { margin:0; font-size:1.05rem; font-weight:600; }
+  #play { width:116px; height:116px; border:none; border-radius:50%; cursor:pointer;
+          background:var(--celeste); display:grid; place-items:center;
+          box-shadow:0 5px 0 #1f7ea3; transition:transform .1s; }
+  #play:active { transform:translateY(4px); box-shadow:0 1px 0 #1f7ea3; }
+  #play svg { width:60px; height:60px; fill:#fff; }
+  #estado { font-family:'Lilita One', sans-serif; font-size:1.2rem; margin:0; }
+  #frase { font-size:.9rem; margin:0; min-height:1.2em; }
+  #embed { width:100%; }
+  a.app { display:inline-block; background:var(--verde); color:#fff; text-decoration:none;
+          font-weight:600; font-size:.95rem; padding:10px 20px; border-radius:99px; }
+  .sello-vib { margin:6px 0 0; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .gatito { width:170px; max-width:60vw; height:auto; mix-blend-mode:multiply; }
+  .sello-vib figcaption { font-family:'Lilita One', sans-serif; font-size:.95rem; color:var(--celeste); }
+  .pie { font-size:.8rem; max-width:34ch; margin:0; opacity:.8; }
+  @media (prefers-reduced-motion: no-preference) {
+    .latiendo #play { animation: latido 1.6s ease-in-out infinite; }
+    @keyframes latido { 50% { transform:scale(1.06); } }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sello: corazón con forma de ubicación -->
+  <svg class="sello" viewBox="0 0 100 120" aria-hidden="true">
+    <path d="M50 114C50 114 8 70 8 42a42 42 0 0 1 84 0c0 28-42 72-42 72z" fill="#b79af0" stroke="#1b1b1b" stroke-width="4"/>
+    <path d="M50 78C34 66 26 56 26 46c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 10-8 20-24 32z" fill="#2fa8d8" stroke="#1b1b1b" stroke-width="3"/>
+  </svg>
+
+  <p class="kicker">Periódico barrial figital</p>
+  <h1>Corazón de<br>la ciudad</h1>
+  <p class="cartel">Noticias iluminadas</p>
+  <div class="franja" aria-hidden="true">
+    <span style="background:var(--amarillo)"></span><span style="background:var(--lila)"></span>
+    <span style="background:var(--naranja)"></span><span style="background:var(--rosa)"></span>
+  </div>
+
+  <p class="bienvenida">
+    Antes de leer, un respiro. Poné la música, soltá los hombros y dejá que cada nota
+    sea una <em>luz prendida</em> en el camino. Acá las noticias llegan sin ruido y con buena gente.
+  </p>
+
+  <section class="zona" id="zona">
+    <h2>🎧 Música que acompaña tu lectura</h2>
+    <button id="play" aria-label="Poner música">
+      <svg viewBox="0 0 24 24" id="icono"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <p id="estado">Tocá el corazón</p>
+    <p id="frase"></p>
+    <div id="embed"></div>
+    <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en la app de Spotify</a>
+  </section>
+
+  <figure class="sello-vib"><img class="gatito" alt="Gatita dormida en una nubecita con flores y un pajarito" src="data:image/png; ="><figcaption>Homenaje a Pietra</figcaption></figure>
+
+  <p class="pie">Requiere dispositivo con conexión online. Espacio de calma · actividad recreativa. Hecho con consciencia por un país con buena gente. 💙</p>
+
+<script>
+  // ✏️ EDITÁ SOLO ESTO. Una canción por fecha (AAAA-MM-DD) y una por defecto.
+  // Código de la canción: en Spotify > Compartir > Copiar enlace; es lo que está entre /track/ y el "?".
+  // "frase" es opcional: un mensajito tuyo para ese día.
+  const CANCIONES = {
+    "2026-12-08": { uri: "spotify:track:CODIGO_DE_LA_CANCION", frase: "La canción de hoy, para abrazar el día." },
+  };
+  const POR_DEFECTO = { uri: "spotify:track:CODIGO_DE_LA_CANCION", frase: "" };
+
+  const hoy = new Date().toLocaleDateString("sv-SE");
+  const cancion = CANCIONES[hoy] || POR_DEFECTO;
+  const id = cancion.uri.split(":").pop();
+  document.getElementById("abrir").href = "https://open.spotify.com/track/" + id;
+  document.getElementById("frase").textContent = cancion.frase || "";
+
+  const PLAY = "M8 5v14l11-7z", PAUSA = "M6 5h4v14H6zM14 5h4v14h-4z";
+  const zona = document.getElementById("zona"), estado = document.getElementById("estado");
+  const icono = document.getElementById("icono").firstElementChild;
+  let ctrl = null, listo = false, pendiente = false;
+
+  function mostrar(sonando) {
+    icono.setAttribute("d", sonando ? PAUSA : PLAY);
+    estado.textContent = sonando ? "Sonando… disfrutá la lectura" : "Tocá el corazón";
+    document.body.classList.toggle("latiendo", sonando);
+  }
+
+  window.onSpotifyIframeApiReady = (api) => {
+    api.createController(document.getElementById("embed"),
+      { uri: cancion.uri, width: "100%", height: 152 },
+      (c) => {
+        ctrl = c; listo = true;
+        c.addListener("playback_update", (e) => mostrar(!e.data.isPaused));
+        if (pendiente) c.play();
+      });
+  };
+
+  // El navegador solo permite sonido tras un toque de la persona: por eso el botón.
+  document.getElementById("play").addEventListener("click", () => {
+    if (listo) ctrl.togglePlay(); else { pendiente = true; estado.textContent = "Preparando la música…"; }
+  });
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
+
 
