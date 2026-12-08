@@ -94,7 +94,6 @@
 </head>
 <body>
 
-  <!-- Sello -->
   <svg class="sello" viewBox="0 0 100 120" aria-hidden="true">
     <path d="M50 114C50 114 8 70 8 42a42 42 0 0 1 84 0c0 28-42 72-42 72z" fill="#b79af0" stroke="#1b1b1b" stroke-width="4"/>
     <path d="M50 78C34 66 26 56 26 46c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 10-8 20-24 32z" fill="#2fa8d8" stroke="#1b1b1b" stroke-width="3"/>
@@ -115,23 +114,16 @@
     soltá los hombros y dejá que cada nota sea una <em>luz prendida</em> en el camino.
   </p>
 
-  <!-- ZONA DE MÚSICA -->
   <section class="zona">
     <h2>🎧 Música que acompaña tu lectura</h2>
 
-    <!-- Selector de plataforma -->
     <div class="plataformas">
       <button type="button" class="activa" data-plataforma="spotify">Spotify</button>
       <button type="button" data-plataforma="youtube">YouTube</button>
-      <button type="button" data-plataforma="soundcloud">SoundCloud</button>
     </div>
 
-    <!-- Selector de canción -->
-    <select id="cancion">
-      <!-- Se llena con JavaScript -->
-    </select>
+    <select id="cancion"></select>
 
-    <!-- Reproductor -->
     <div id="player-container">
       <p style="color:#888; font-size:.9rem;">Elegí una canción</p>
     </div>
@@ -139,7 +131,6 @@
     <a class="app" id="abrir" href="#" target="_blank" rel="noopener">Abrir en la app</a>
   </section>
 
-  <!-- FRASES ALEATORIAS -->
   <section class="zona">
     <h2>✨ Frase del momento</h2>
     <p id="frase-random"></p>
@@ -148,7 +139,6 @@
     </button>
   </section>
 
-  <!-- Homenaje a Pietra -->
   <figure class="sello-vib">
     <svg class="gatito" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="100" cy="120" rx="80" ry="25" fill="#e8f4ff"/>
@@ -184,22 +174,18 @@
   </p>
 
 <script>
-  // ===================== EDITÁ ACÁ =====================
   const CANCIONES = {
     spotify: [
-      { nombre: "The Scientist – Coldplay", id: "4cOdK2wGLETKBW3PvgPWqT" },
-      { nombre: "Blinding Lights – The Weeknd", id: "0VjIjW4GlUZAMYd2vXMi3b" },
-      { nombre: "Someone You Loved – Lewis Capaldi", id: "0u2P5u6lvoDfwTYjAADpn4" },
-      { nombre: "Ideal – Duki", id: "1dGrXhjIbTwl2QO8v1r1S0" }
+      { nombre: "Spirit of Bliss", id: "3KIDYgSYHgmfuCT6e6ehqw" },
+      { nombre: "Tibetan Singing Bowls for Meditation", id: "34cMqUnRsM1azvtiC4jruB" },
+      { nombre: "Meditative Tibetan Bowl Sounds", id: "3b2p6mv0J6ltCC6F0mcDxs" },
+      { nombre: "Tibetan Bowl Meditation", id: "2Vh8dAhsAWDjX651xHGKwt" }
     ],
     youtube: [
-      { nombre: "Coldplay – The Scientist", id: "RB-RcX5DS5A" },
-      { nombre: "The Weeknd – Blinding Lights", id: "4NRXx6U8ABQ" },
-      { nombre: "Lewis Capaldi – Someone You Loved", id: "zABLecsR5UE" }
-    ],
-    soundcloud: [
-      { nombre: "Ejemplo SoundCloud 1", id: "https://soundcloud.com/forss/flickermood" },
-      { nombre: "Ejemplo SoundCloud 2", id: "https://soundcloud.com/octobersveryown/drake-hotline-bling" }
+      { nombre: "Improve Your Focus (20 min)", id: "Rcp_PjxfPU0" },
+      { nombre: "Tibetan Bowls Relaxation (10 hs)", id: "S8rbhYOZxBo" },
+      { nombre: "Invoking Inner Peace", id: "HhXDF8bmav8" },
+      { nombre: "Healing Meditation", id: "zI8-R1DjzVw" }
     ]
   };
 
@@ -215,7 +201,6 @@
     "Cada nota es una pequeña luz.",
     "Gracias por estar del lado de la buena gente."
   ];
-  // ===================== FIN ZONA EDITABLE =====================
 
   let plataformaActual = "spotify";
 
@@ -224,7 +209,6 @@
   const btnAbrir = document.getElementById("abrir");
   const botonesPlataforma = document.querySelectorAll(".plataformas button");
 
-  // Cargar canciones según plataforma
   function cargarCanciones() {
     selectCancion.innerHTML = "";
     CANCIONES[plataformaActual].forEach((c, i) => {
@@ -236,7 +220,6 @@
     cargarPlayer();
   }
 
-  // Cargar el reproductor
   function cargarPlayer() {
     const index = selectCancion.value;
     const cancion = CANCIONES[plataformaActual][index];
@@ -253,16 +236,11 @@
       html = `<iframe width="100%" height="200" src="https://www.youtube.com/embed/${cancion.id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       linkAbrir = `https://www.youtube.com/watch?v=${cancion.id}`;
     }
-    else if (plataformaActual === "soundcloud") {
-      html = `<iframe width="100%" height="166" scrolling="no" frameborder="no" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(cancion.id)}&color=%23ef6f8f&auto_play=false"></iframe>`;
-      linkAbrir = cancion.id;
-    }
 
     playerContainer.innerHTML = html;
     btnAbrir.href = linkAbrir;
   }
 
-  // Cambiar plataforma
   botonesPlataforma.forEach(btn => {
     btn.addEventListener("click", () => {
       botonesPlataforma.forEach(b => b.classList.remove("activa"));
@@ -272,18 +250,15 @@
     });
   });
 
-  // Cambiar canción
   selectCancion.addEventListener("change", cargarPlayer);
 
-  // Frases aleatorias
   function mostrarFrase() {
     const random = FRASES[Math.floor(Math.random() * FRASES.length)];
     document.getElementById("frase-random").textContent = random;
   }
 
-  // Iniciar
   cargarCanciones();
   mostrarFrase();
 </script>
 </body>
-  </html>
+</html>
